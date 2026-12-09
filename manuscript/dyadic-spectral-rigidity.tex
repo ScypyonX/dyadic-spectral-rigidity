@@ -1,0 +1,247 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor}
+\usepackage[unicode,colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{reductionlemma}[theorem]{Lemma}
+\newtheorem{reductionproposition}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\cond}{\kappa_2}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+
+\title{Spectral Rigidity of Algebraic Power Bases:\\A Complete Classification in Dyadic Degrees}
+\author{Anonymous review manuscript}
+\date{Revised manuscript \textperiodcentered{} 9 December 2026}
+\IfFileExists{author.tex}{\input{author}}{}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $f$ be a monic irreducible integer polynomial of degree $n$ and let $V_f$ be the Vandermonde matrix on all of its roots, so that $\cond(V_f)$ measures the distortion between the power basis of $\Z[X]/(f)$ and the canonical embedding. We prove two rigidity results at the threshold $\cond(V_f)\leq2$. First, among the cyclotomic polynomials of all degrees the threshold is met exactly at the conductors $2^\alpha3^\beta$, and the next value is $\sqrt5$, attained exactly at the conductors $2^\alpha5^\gamma$ with $\gamma\geq1$. This proof is short and uses no computation. Second, for every power-of-two degree $n\geq8$ the polynomials with $\cond(V_f)\leq2$ are exactly the cyclotomic polynomials $X^n+1$ and $X^n-X^{n/2}+1$ and the Eisenstein binomials $X^n\pm2$. This proof is computer-assisted. A coefficient bound leaves trinomials and tetranomials. For these, Rouch\'e's theorem produces a root with a prescribed lower bound on its modulus whenever a point of a two-dimensional lattice of attainable phases lies close to an ideal phase. Covering estimates for that lattice reduce all large degrees to finitely many rational line segments, which interval comparisons exclude uniformly from core degree $2^{13}$. \input{abstract-computation-status}
+\end{abstract}
+
+\section{Introduction and results}
+
+Let $\alpha_1,\ldots,\alpha_n$ be the complex roots of $f$. We use the full matrix $V_f=(\alpha_i^j)_{1\leq i\leq n,\,0\leq j<n}$ and the spectral condition number $\sigma_{\max}(V_f)/\sigma_{\min}(V_f)$. Thus $V_f$ represents the embedding of the power basis of $\Z[\alpha_1]$. A conjugate pair can equivalently be represented by $\sqrt 2$ times its real and imaginary parts, an isometric change of coordinates. The order $\Z[\alpha_1]$ need not be maximal.
+
+A power basis is convenient for arithmetic, while the canonical embedding supplies the Euclidean geometry used in ideal lattices and Ring Learning with Errors \cite{LPR}. The matrix $V_f$ is the change of coordinates between the two descriptions, and its singular values measure the distortion. For example, an isotropic covariance in coefficient coordinates becomes proportional to $V_fV_f^*$ in embedding coordinates, with ratio of extreme variances $\cond(V_f)^2$. Condition numbers of $V_f$, in the spectral or the Frobenius norm, therefore appear in the comparison of Ring-LWE, posed in the embedding, with Polynomial-LWE, posed in coefficients. Ducas and Durmus treat the rings $\Z[X]/(X^n+1)$ with $n$ a power of two \cite{DucasDurmus}. Rosca, Stehl\'e and Wallet give reductions for a large family of polynomials, with an error growth that depends on $f$ \cite{RSW}. Blanco-Chac\'on proves an equivalence with polynomial noise growth for cyclotomic fields whose conductor has a bounded number of prime divisors \cite{BlancoChacon}. Di Scala, Sanna and Signorini show that over cyclotomic fields in general the growth is superpolynomial, through a lower bound for the condition number of $V_{\Phi_n}$ \cite{DSSnoneq}.
+
+Those works ask how fast the distortion can grow in a family. We ask the opposite question: which power bases are as close to isometric as the power-of-two cyclotomic one, for which $V_f$ is a multiple of a unitary matrix? We fix the threshold $\cond(V_f)\leq2$, a factor of at most two between the extreme length scales, and classify. This is a geometric question about a specified generator and basis. A small condition number says only that the two coordinate systems are close. It is no evidence for or against the hardness of a lattice problem, and the classification makes no statement about the security of any cryptographic scheme.
+
+\subsection{Results}
+
+\begin{theorem}\label{thm:main}
+For every dyadic degree $n\geq 8$, a monic irreducible $f\in\Z[X]$ satisfies $\cond(V_f)\leq2$ if and only if
+\[
+ f\in\{X^n+1,\ X^n-X^{n/2}+1,\ X^n-2,\ X^n+2\}.
+\]
+The respective condition numbers are $1$, $\sqrt3$, and $2^{1-1/n}$ for either binomial with constant term of modulus two.
+\end{theorem}
+
+\paragraph{Computational scope.} Theorem~\ref{thm:main} is computer-assisted. The finite computations are distinguished from the uniform relation proof in Section~\ref{sec:finite}. \input{theorem-computation-status}
+
+At degree four the same list has the two additional members $X^4\pm X^2+2$. All six satisfy strict inequality. At degree two the admissible pairs $(a,b)$ in $X^2+aX+b$ are listed in Table~\ref{tab:quadratic}. Equality occurs only for $X^2+4$. Every monic linear polynomial has condition number one.
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{c l}
+\toprule
+$b$ & Admissible $a$\\
+\midrule
+$-3$ & $-1,0,1$\\
+$-2$ & $0$\\
+$-1$ & $-1,1$\\
+$1,2,3$ & $-1,0,1$ for each $b$\\
+$4$ & $0$\\
+\bottomrule
+\end{tabular}
+\caption{The sixteen quadratic cases at threshold two.}\label{tab:quadratic}
+\end{table}
+
+The second result concerns the cyclotomic polynomials of every degree. It is proved in Section~\ref{sec:cyclotomic} and uses no computation.
+
+\begin{theorem}\label{thm:cyclo}
+For every conductor $m\ge1$, the inequality $\cond(V_{\Phi_m})\le2$ holds exactly for $m=2^\alpha3^\beta$, with $\alpha,\beta\ge0$. At these conductors the value is $1$ when $\beta=0$ and $\sqrt3$ when $\beta>0$. Among the remaining conductors the smallest value is $\sqrt5$, attained exactly at $m=2^\alpha5^\gamma$ with $\gamma\ge1$.
+\end{theorem}
+
+The values at the conductors named in Theorem~\ref{thm:cyclo} follow from Gram spectra computed by Di Scala, Sanna and Signorini \cite{DSS}. The new content is the exclusion of every other conductor, at threshold two and at the next value. In dyadic degree $n\geq8$ the only non-cyclotomic polynomials at threshold two are therefore $X^n\pm2$.
+
+\subsection{The threshold and the degrees}
+
+The threshold two and the restriction to dyadic degrees in Theorem~\ref{thm:main} are in part dictated by the proof, and we say here to what extent.
+
+\paragraph{The threshold.} By Theorem~\ref{thm:cyclo} the cyclotomic values begin $1,\sqrt3,\sqrt5$. The binomials $X^n\pm2$ are irreducible in every degree $n$ and have the value $2^{1-1/n}$, which increases to two. Thus two is the least threshold that admits these binomials in all degrees, and it separates the second cyclotomic value from the third. It is also a technical choice. For a threshold $\tau$, the proof of Lemma~\ref{lem:comp} gives the inequality \eqref{eq:comp} for every $L>\tau^{2(N+1)/(N-1)}$. In large degree this leaves the same shapes as at $\tau=2$, namely $|a_0|\leq2$ and at most two interior coefficients of modulus one, as long as $\tau^2<(5+\sqrt{21})/2\approx4.79$. At $\tau=\sqrt5$ it admits a third, and Theorem~\ref{thm:cyclo} shows that polynomials with three interior terms do occur there. A third interior term would make the phase lattice of Section~\ref{sec:large} three-dimensional. Within the window we chose $\tau=2$, and every constant in Sections~\ref{sec:sparse}--\ref{sec:large} is fitted to it. We have not examined the thresholds between $2$ and $\sqrt5$.
+
+\paragraph{The degrees.} The dyadic hypothesis is used in four places. First, write $f=h(X^m)$ with $m$ the greatest common divisor of the exponents. The degree $d$ of the core $h$ is then again a power of two, so the finite range consists of the core degrees $2^k$ alone, and a core of degree below $16$ can be lifted to the enumeration in degree $16$. Second, a primitive core of even degree has an odd interior exponent, and the short arguments of Section~\ref{sec:sparse} use it. Third, evaluation at $\pm1$ then fixes the signs and leaves only the two families \eqref{eq:plus} and \eqref{eq:minus}. Fourth, in Lemma~\ref{lem:relation-distance} the attainable phases on a rational line fall into components indexed by a power of two that divides $d$.
+
+None of these uses is an obstruction in principle, but removing them changes the scale of the proof and its conclusion. Every core degree below the uniform threshold $d_*=2^{13}$ would need its own certificate, in place of the five dyadic core degrees from $256$ to $4096$. A core degree $d$ contributes on the order of $d^2$ supports, so the finite range would grow from the order of $d_*^2$ supports to the order of $d_*^3$. More sign patterns would survive, and the exhaustive enumerations would be needed in every degree up to $128$. The list itself changes as well: $X^{2\cdot3^k}+X^{3^k}+1=\Phi_{3^{k+1}}$ satisfies the threshold by Theorem~\ref{thm:cyclo}, so in general degree the trinomials cannot all be excluded. Lemma~\ref{lem:comp} does not use the dyadic hypothesis. In every degree $N\geq32$ a monic irreducible $f$ with $\cond(V_f)\leq2$ is therefore $X^N\pm2$ or has constant term $\pm1$ and at most two interior coefficients, each equal to $\pm1$. This leaves the following question.
+
+\begin{question}\label{q:general}
+Is every monic irreducible $f\in\Z[X]$ of sufficiently large degree $N$ with $\cond(V_f)\leq2$ either cyclotomic or one of $X^N\pm2$?
+\end{question}
+
+By Theorem~\ref{thm:cyclo} an affirmative answer would give the complete list in every large degree: the two binomials $X^N\pm2$ and the cyclotomic polynomials $\Phi_m$ of degree $N$ with $m=2^\alpha3^\beta$.
+
+\subsection{Method}\label{subsec:method}
+
+The proof of Theorem~\ref{thm:main} has four steps. The last one carries the main idea.
+
+\paragraph{Spectral tools (Section~2).} If $f=h(X^m)$, the Gram matrix of $V_f$ splits into $m$ weighted Gram matrices of $V_h$ (Lemma~\ref{lem:block}). A root of $h$ of modulus $R>1$ and a root of modulus $r<1$ therefore force $\cond(V_{h(X^m)})>2$ for every $m$ as soon as the row ratio in \eqref{eq:rows} exceeds four. Every exclusion outside the enumerated degrees has this form. It exhibits roots of $h$ far enough outside and inside the unit circle, the latter usually as a root outside the unit circle of the reciprocal polynomial. The companion matrix gives the coefficient bound of Lemma~\ref{lem:comp}, which in degree at least $32$ leaves binomials, trinomials and tetranomials.
+
+\paragraph{Sparse families by hand (Section~\ref{sec:sparse}).} Explicit root estimates exclude, in all dyadic degrees from $128$, the trinomials, the tetranomials with constant term $-1$ and the tetranomials with complementary exponents. Two families of primitive tetranomials remain, parametrized by a pair of interior exponents $u<v$.
+
+\paragraph{Finite core degrees (Section~\ref{sec:finite}).} Degrees up to $128$ are settled by exhaustive enumeration within the coefficient bound. For the core degrees $256$ to $4096$, every support in the two families receives, in each orientation, an explicit disk that contains a root. Rouch\'e's theorem certifies the disk in ball arithmetic.
+
+\paragraph{All larger core degrees (Section~\ref{sec:large}).} Put $a=u/d$ and $b=v/d$, and look for a root $z$ with $z^d=Re^{-i\theta}e^{w}$ and $w$ small. Then $z^u$ and $z^v$ have moduli close to $R^a$ and $R^b$, and their arguments are $-a\theta$ and $-b\theta$ shifted by $2\pi j(a,b)$, where $0\leq j<d$ indexes the choice of the $d$th root. The equation $h(z)=0$ asks four complex numbers of moduli $1$, $R$, $R^a$ and $R^b$ to sum to zero. Such a quadrilateral closes for a suitable pair of phases, the \emph{ideal phase} $\xi$. If an attainable phase lies within a computable distance of $\xi$, Rouch\'e's theorem gives a root with $|z|^d>Re^{-r}$ (Lemma~\ref{lem:local-phase}).
+
+The attainable phases form the lattice $\Lambda=\Z^2+\Z(a,b)$. Its covering radius is controlled by the shortest vector $(p,q)$ of the dual lattice of integer relations $pu+qv\equiv0\pmod d$ (Lemma~\ref{lem:cover-radius}). If no short relation exists, $\Lambda$ is dense enough at every point of the parameter triangle, and the support is excluded uniformly in $d$ (Lemma~\ref{lem:short-relation}). Otherwise $(a,b)$ lies on one of finitely many rational lines $pa+qb=\ell$. On such a line the attainable phases have spacing of order $1/d$ in one direction, and only the scalar $p\xi_1+q\xi_2$ modulo one matters (Lemma~\ref{lem:relation-distance}). The problem becomes one-dimensional and no longer depends on the degree $d\geq d_*$: an explicit inequality has to hold along a rational segment.
+
+At $d_*=2^{13}$ there are $704\,554$ such lines. All but $51$ pass an integer test on a fixed grid of side $1/128$ (Lemma~\ref{lem:grid-cell}). Adaptive bisection settles the others except for the ends of two lines near the vertex $(1,1)$, where both interior exponents are close to the degree. A separate argument in rational arithmetic covers these (Lemma~\ref{lem:central-endpoints}). The size of the computation reflects the number of lines and not the difficulty of a typical one.
+
+The resulting list is the expected one. Its proof nevertheless needs a quantitative fact for which we know no shorter argument: each primitive tetranomial in the two families has roots far enough from the unit circle, at a distance of order $1/d$ with explicit constants, to violate the threshold. Lemmas~\ref{lem:local-phase} and~\ref{lem:cover-radius} use neither the threshold nor the dyadic hypothesis. They locate roots of the tetranomials \eqref{eq:plus} and \eqref{eq:minus} from the arithmetic of the exponents in any degree. The certificates are specific to threshold two and to dyadic degrees.
+
+\subsection{Related work}
+
+Conditioning of Vandermonde matrices with general nodes has been studied through their geometry \cite{Pan,Aubel}. Di Scala, Sanna and Signorini give Gram spectra for cyclotomic conductors with one odd prime divisor. Their norm-based results use the Frobenius condition number \cite{DSS}. The orthogonality of residue classes under power substitution appears in \cite[Theorem~3.13, arXiv v2]{Babinkostova}. Lemma~\ref{lem:block} gives a direct root-of-unity sum and uses the weight $|\beta_i|^{2t/m}$ for every root, including negative real roots. The singular values of companion matrices were computed by Kittaneh \cite{Kittaneh}. Bounds on the house of an algebraic integer concern the largest modulus of a conjugate \cite{RhinWu,Dimitrov}. The two-sided root comparison and the coefficient bound below are used to classify possible power bases at a fixed spectral threshold.
+
+\section{Spectral and coefficient bounds}
+
+\begin{lemma}[Power substitution]\label{lem:block}
+Let $h$ have degree $d$ and simple nonzero roots $\beta_i$. For a positive integer $m$, the squared singular values of $V_{h(X^m)}$ are the combined spectra of the $m$ matrices
+\[
+ m V_h^*\operatorname{diag}(|\beta_i|^{2t/m})V_h,\qquad t=0,\ldots,m-1.
+\]
+In particular $\cond(V_{h(X^m)})\geq\cond(V_h)$. If $R$ and $r$ are the largest and smallest root radii of $h$, then, for each $t$,
+\begin{equation}\label{eq:rows}
+ \cond(V_{h(X^m)})^2\geq
+ \frac{R^{2t/m}\sum_{j=0}^{d-1}R^{2j}}{r^{2t/m}\sum_{j=0}^{d-1}r^{2j}}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For each $\beta_i$, choose $\gamma_i^m=\beta_i$ and sum the Gram entries over $\gamma_i\zeta^s$ for $0\leq s<m$, where $\zeta$ is a primitive $m$th root of unity. The sum vanishes across different column residues modulo $m$. In one residue $t$, columns with exponents $t+jm$ give exactly the displayed weighted Gram. The block at $t=0$ gives the first inequality. Each weighted Gram is the squared Gram of $\sqrt m\operatorname{diag}(|\beta_i|^{t/m}) V_h$. The maximum and minimum row norms bound its extremal singular values in the required directions. This gives \eqref{eq:rows}.
+\end{proof}
+
+For common root radius $r_0$, the block spectra scale by $r_0^{2t/m}$. The first and last blocks therefore suffice to compute the condition number. The cyclotomic binomial $\Phi_{2n}$ has orthogonal columns. In the cyclotomic trinomial $\Phi_{3n}$ the quadratic core $Y^2-Y+1$ has Gram eigenvalues $1,3$ and root radius one. The two remaining binomials use a linear core of radius two and are irreducible by Eisenstein. The additional quartics use $Y^2\pm Y+2$, with Gram eigenvalues $3\pm\sqrt2$ and root radius $\sqrt2$. Their squared condition number is $\sqrt2(3+\sqrt2)/(3-\sqrt2)<4$. They have no integer root. A monic quadratic factorization would have constant terms $b,d$ with $bd=2$ and opposite linear coefficients $a,-a$. The zero linear term forces $a=0$ since $b\ne d$, and then $b+d\in\{-3,3\}$ gives a contradiction.
+
+\begin{lemma}[Coefficient bound]\label{lem:comp}
+Suppose $\cond(V_f)\leq 2$ with $\deg f=N\geq 2$. Write $f=X^N+\sum_{j=0}^{N-1}a_jX^j$, $c=a_0^2$, and $s=\sum_{j=1}^{N-1}a_j^2$. If $L>4^{(N+1)/(N-1)}$, then
+\begin{equation}\label{eq:comp}
+ c/L+s/(L-1)<1.
+\end{equation}
+For $N\geq 32$, one may take $L=9/2$. Consequently $|a_0|=2$ forces $s=0$, and $|a_0|=1$ forces $s\leq2$.
+\end{lemma}
+\begin{proof}
+The first column of $V_f$ has norm $\sqrt N$, so every row has squared norm at most $4N$. For the largest root radius $R$, the arithmetic-geometric mean inequality yields $R^{N-1}\leq N^{-1}\sum_{j=0}^{N-1}R^{2j}\leq4$. The companion matrix $C$ satisfies $V_f C V_f^{-1}=\operatorname{diag}(\alpha_i)$, so $\norm{C}_2^2\leq 4R^2$. Also $CC^*=\operatorname{diag}(0,1,\ldots,1)+aa^*$ with $a=(a_0,\ldots,a_{N-1})^T$. Positive definiteness of $LI-CC^*$ is equivalent to \eqref{eq:comp} by conjugating by the inverse square root of the positive diagonal part. The stated value of $L$ is valid at $N=32$ and for all larger $N$ by monotonicity. The constant term is nonzero and the coefficients are integers.
+\end{proof}
+
+\input{sparse-proof}
+
+\section{Finite degrees}\label{sec:finite}
+
+This section settles every core degree up to $4096$. Degree two is treated by a direct computation and the dyadic degrees from $4$ to $128$ by exhaustive enumeration within the coefficient bound. From core degree $256$ only the two families of Proposition~\ref{prop:sparse-remaining} remain, and Lemma~\ref{lem:point-witness} excludes each support by an explicit root witness. The paragraphs headed \emph{Implementation} describe how the acceptance tests are evaluated and are not needed to follow the argument.
+
+For a quadratic with discriminant $D=a^2-4b$, the Gram matrix has entries $G_{11}=2$, $G_{12}=-a$ and $G_{22}=a^2-2b$ for $D>0$, or $G_{22}=2b$ for $D<0$. The ratio of its eigenvalues is at most four exactly when $25\det G\geq4(\operatorname{tr}G)^2$. For $D<0$ this gives $25a^2\leq-16(b-1/4)(b-4)$. For $D>0$ the condition is $(a^2+D+4)^2\leq25D$, which forces $|a|\leq1$ since $5\sqrt D-D\leq25/4$. Checking the resulting integers and excluding squares of the discriminant gives Table~\ref{tab:quadratic}.
+
+At degrees $4,8,16,32,64,128$ use Lemma~\ref{lem:comp} with $L=11,6,5,9/2,9/2,9/2$, respectively. Enumerate exactly the integer vectors obeying \eqref{eq:comp}, identifying $f(X)$ with $f(-X)$ by the first nonzero coefficient at an odd exponent. Factoring over $\Z$ removes reducible inputs. Root isolation yields a certified row-norm ratio. When that fails to exceed four, the two vectors suggested by an approximate eigensolver are taken with integer coordinates; only an interval comparison of their exact Rayleigh quotients certifies exclusion. For inclusion one can use the explicit spectra above or a rational positive-definiteness witness for $G-\tau I$ and $4\tau I-G$. The enumeration counts are shown in Table~\ref{tab:finite}.
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{r r r r r r}
+\toprule
+Degree & Representatives & Reducible & Row test & Rayleigh test & Included\\
+\midrule
+4   & 226    & 65    & 129   & 26 & 6\\
+8   & 1008   & 461   & 530   & 13 & 4\\
+16  & 4472   & 803   & 3660  & 5  & 4\\
+32  & 2376   & 1726  & 642   & 4  & 4\\
+64  & 9864   & 7286  & 2570  & 4  & 4\\
+128 & 40200  & 29926 & 10266 & 4  & 4\\
+\bottomrule
+\end{tabular}
+\caption{Complete enumeration within the coefficient bounds. No case is left unresolved.}\label{tab:finite}
+\end{table}
+
+For finite core degrees beyond 128, it suffices to enumerate \eqref{eq:plus}--\eqref{eq:minus}. With $d/2$ odd and $d/2-1$ nonzero even exponents, the plus family has $(d/2)(d/2-1)$ supports. For the minus family take two odd exponents and remove the $d/4$ pairs summing to $d$. Thus the total is $3d^2/8-d$. Reciprocity sends $(u,v)$ to $(d-v,d-u)$ and has no fixed support in these families. Taking $u+v<d$ gives one of each pair. The two orientations must both be excluded, as specified below.
+
+\begin{lemma}[External disk witnesses]\label{lem:point-witness}
+Let $P$ denote either orientation of an admissible support. For a disk of center $z_0$ and radius $r>0$ with $|z_0|-r>1$, suppose that
+\begin{equation}\label{eq:disk}
+ |P(z_0)|+\tfrac12 r^2 \sup_{|z-z_0|\leq r}|P''(z)|<r|P'(z_0)|.
+\end{equation}
+Then $P$ has an outer root of radius greater than $|z_0|-r$. With such bounds $R_1,R_2$ for the two orientations, put $S_d(t)=\sum_{j=0}^{d-1}t^{2j}$. If
+\[
+ S_d(R_1)>4S_d(1/R_2),\qquad S_d(R_2)>4S_d(1/R_1),
+\]
+the support is excluded in both orientations and for every power substitution.
+\end{lemma}
+\begin{proof}
+Taylor's formula bounds the difference from $P'(z_0)(z-z_0)$ on the circle by the left side of \eqref{eq:disk}. Rouch\'e's theorem gives a zero inside the circle. An outer root of the reciprocal gives an inner root of inverse modulus. Apply Lemma~\ref{lem:block} with residue zero to each orientation.
+\end{proof}
+
+\paragraph{Implementation.} The high-throughput verifier evaluates this lemma in 128-bit Arb/Acb arithmetic. Its inputs are four integer coordinates for two complex centers of denominator $2^{44}$. The disk radius is $2^{-25}$. Powers at the center give $P(z_0)$ and $z_0P'(z_0)$. A curvature majorant is
+\[
+ (u(u-1)+v(v-1)+d(d-1))\, (|z_0|+r)^{d-2},
+\]
+using the outer-disk condition. The verifier takes a lower endpoint of $|z_0|-r$ on each side, then evaluates the row comparisons with ball arithmetic, using $S_d(1/t)=t^{-2(d-1)}S_d(t)$. It independently steps through the ordered support set, checking that the stream supplies exactly one record for each prescribed pair, and sends all nonpassing records to the separate Arb fallback. Floating-point root proposals determine the running time of the search. Acceptance uses the interval tests, including the fallback checks, and exact support indices.
+
+\input{finite-computation-table}
+
+\input{phase-geometry}
+\input{endpoint-and-coverage}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The explicit spectra in Section~2 give the four inclusions. Degrees $8$ to $128$ are contained in Table~\ref{tab:finite}. Let $N\geq256$ and suppose that $f$ satisfies $\cond(V_f)\leq2$ and lies outside the four families. By Proposition~\ref{prop:sparse-remaining} its primitive core $h$ is one of the tetranomials \eqref{eq:plus} and \eqref{eq:minus}, of dyadic degree $d\geq16$. The core is irreducible, and $\cond(V_h)\leq2$ by Lemma~\ref{lem:block}. If $d\leq128$, Table~\ref{tab:finite} places $h$ among the four listed polynomials of degree $d$, none of which is a tetranomial. The core degrees $256$ to $4096$ are excluded by the point certificates of Section~\ref{sec:finite}. If $d\geq8192$, either the support has no relation \eqref{eq:line} of length below $96$ and Lemma~\ref{lem:short-relation} excludes it, or it lies on one of the enumerated lines and Lemma~\ref{prop:uniform-closure} excludes it.
+\end{proof}
+
+\section{The spectral threshold for cyclotomic power bases}\label{sec:cyclotomic}
+
+This section proves Theorem~\ref{thm:cyclo}.
+
+For every odd prime $p$, the value $\sqrt p$ at $m=2^a p^b$, $b\ge1$, follows from the Gram spectra of Di Scala, Sanna and Signorini \cite[Lemmas~2.1--2.2 and proof of Theorem~1.2]{DSS}. Those spectra give the values for $p=3,5$ in the statement. The additional result here is the exhaustive exclusion of other conductors at threshold two and at the next spectral value.
+
+\begin{proof}[Proof of Theorem~\ref{thm:cyclo}]
+The cases of degree one are immediate. For $m>2$, the polynomial is reciprocal of even degree $N$ and has constant term one. Set $s$ equal to the sum of squares of its interior coefficients. As in Lemma~\ref{lem:comp}, all but at most two eigenvalues of $CC^*$ are one. The remaining two have product one and sum $2+s$, by the determinant and trace. Because all roots have radius one, $\|C\|_2\le\cond(V_{\Phi_m})$. If $\cond\le2$, the larger of the two eigenvalues is at most four, giving $2+s\le4+1/4$ and hence $s\le2$.
+
+For $s=0$ the polynomial is $X^N+1$, which has roots of only one order exactly when $N$ is a power of two. For $s=1$ the only possibilities are $X^{2r}\pm X^r+1$, or $\Phi_b(X^r)$ with $b=3,6$. A root of this polynomial has order $j$ satisfying $j/\gcd(j,r)=b$. For a prime dividing $b$ this equation determines its valuation in $j$, and for any prime dividing $r$ but not $b$ it permits more than one valuation. Thus there is a single order $br$ exactly when every prime of $r$ divides $b$. For $s=2$ reciprocity would give the reducible polynomial $(X^u+\varepsilon)(X^{N-u}+\varepsilon)$ with $\varepsilon\in\{-1,1\}$. This proves the claimed list once the condition numbers of its members are computed. They follow from the common-radius block formula in Lemma~\ref{lem:block}, with Gram eigenvalues $1,3$ for $\Phi_3$ and orthogonal columns for $X^N+1$.
+
+For the remaining conductors, $s\ge4$ implies $\cond\ge1+\sqrt2>\sqrt5$ by the same companion bound. If $s=3$, write
+\[
+ P(X)=X^{2v}+a(X^{v-u}+X^{v+u})+bX^v+1,
+ \qquad 0<u<v,\quad a,b\in\{-1,1\}.
+\]
+For $m>1$ the value $\Phi_m(1)$ is $p$ when $m$ is a power of a prime $p$, and one otherwise. This follows by evaluating $(X^m-1)/(X-1)=\prod_{d\mid m,\ d>1}\Phi_d(X)$ at one and using induction. Here $P(1)=2+2a+b$. The value 3 forces a power of 3, which gives three terms, the value 5 gives a power of 5, and the value $-1$ is impossible. It remains to examine $P(1)=1$, so $a=-1,b=1$. If $v,u$ are both even, remove a substitution $X\mapsto X^2$ until at least one is odd. Each reduced polynomial is cyclotomic because squares of primitive $m$th roots all have order $m/\gcd(m,2)$ and the reduced polynomial is irreducible. Lemma~\ref{lem:block} preserves the condition number in these steps. For an odd reduced $v$, the value at $-1$ is 3 or $-1$. The first would force conductor $2\cdot3^j$ by the identities for $\Phi_m(-1)$, yielding only three terms, and the second is impossible. For even reduced $v$ and odd $u$, the value at $-1$ is 5, which forces conductor $2\cdot5^j$. The identities at $-1$ follow from $\Phi_{2t}(X)=\Phi_t(-X)$ for odd $t>1$, and $\Phi_m(-1)=\Phi_m(1)$ for $4\mid m$. Restoring the substitutions therefore gives only conductors of the form $2^\alpha5^\gamma$.
+
+At all these conductors the Gram spectrum comes from $\Phi_5$ by common-radius power substitution and possibly $X\mapsto-X$. The Gram matrix for $\Phi_5$ is $5I-\mathbf1\mathbf1^*$, with eigenvalues one and five, so the spectral condition number is $\sqrt5$.
+\end{proof}
+
+\section{Reproducing the certificates}\label{sec:repro}
+
+\ifdefined\packageurl
+The reproducibility package for this article is public at \url{\packageurl} (release \texttt{\packagerelease}).
+\fi
+
+\input{reproduction-status}
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{Aubel} C. Aubel and H. B\"olcskei, Vandermonde matrices with nodes in the unit disk and the large sieve, \emph{Applied and Computational Harmonic Analysis} 47 (2019), 53--86. \href{https://doi.org/10.1016/j.acha.2017.07.006}{doi:10.1016/j.acha.2017.07.006}.
+\bibitem{Babinkostova} L. Babinkostova, A. Chin, A. Kirtland, V. Nazarchuk and E. Plotnick, The Ring Learning with Errors Problem: Spectral Distortion, \href{https://arxiv.org/abs/2007.13189v2}{arXiv:2007.13189v2}.
+\bibitem{BlancoChacon} I. Blanco-Chac\'on, On the RLWE/PLWE equivalence for cyclotomic number fields, \emph{Applicable Algebra in Engineering, Communication and Computing} 33 (2022), 53--71. \href{https://doi.org/10.1007/s00200-020-00433-z}{doi:10.1007/s00200-020-00433-z}.
+\bibitem{DSS} A. J. Di Scala, C. Sanna and E. Signorini, On the condition number of the Vandermonde matrix of the $n$th cyclotomic polynomial, \emph{Journal of Mathematical Cryptology} 15 (2021), 174--178. \href{https://doi.org/10.1515/jmc-2020-0009}{doi:10.1515/jmc-2020-0009}.
+\bibitem{DSSnoneq} A. J. Di Scala, C. Sanna and E. Signorini, RLWE and PLWE over cyclotomic fields are not equivalent, \emph{Applicable Algebra in Engineering, Communication and Computing} 35 (2024), 351--358. \href{https://doi.org/10.1007/s00200-022-00552-9}{doi:10.1007/s00200-022-00552-9}.
+\bibitem{Dimitrov} V. Dimitrov, A proof of the Schinzel--Zassenhaus conjecture on polynomials, \href{https://arxiv.org/abs/1912.12545}{arXiv:1912.12545}.
+\bibitem{DucasDurmus} L. Ducas and A. Durmus, Ring-LWE in polynomial rings, in \emph{Public Key Cryptography -- PKC 2012}, Lecture Notes in Computer Science 7293, Springer, 2012, 34--51. \href{https://doi.org/10.1007/978-3-642-30057-8_3}{doi:10.1007/978-3-642-30057-8\_3}.
+\bibitem{Kittaneh} F. Kittaneh, Singular values of companion matrices and bounds on zeros of polynomials, \emph{SIAM Journal on Matrix Analysis and Applications} 16 (1995), 333--340. \href{https://doi.org/10.1137/S0895479893260139}{doi:10.1137/S0895479893260139}.
+\bibitem{LPR} V. Lyubashevsky, C. Peikert and O. Regev, On ideal lattices and learning with errors over rings, \emph{Journal of the ACM} 60 (2013), Article 43. \href{https://doi.org/10.1145/2535925}{doi:10.1145/2535925}.
+\bibitem{Pan} V. Y. Pan, How bad are Vandermonde matrices?, \emph{SIAM Journal on Matrix Analysis and Applications} 37 (2016), 676--694. \href{https://doi.org/10.1137/15M1030170}{doi:10.1137/15M1030170}.
+\bibitem{RhinWu} G. Rhin and Q. Wu, On the smallest value of the maximal modulus of an algebraic integer, \emph{Mathematics of Computation} 76 (2007), 1025--1038. \href{https://doi.org/10.1090/S0025-5718-06-01958-2}{doi:10.1090/S0025-5718-06-01958-2}.
+\bibitem{RSW} M. Rosca, D. Stehl\'e and A. Wallet, On the Ring-LWE and Polynomial-LWE problems, in \emph{Advances in Cryptology -- EUROCRYPT 2018}, Lecture Notes in Computer Science 10820, Springer, 2018, 146--173. \href{https://doi.org/10.1007/978-3-319-78381-9_6}{doi:10.1007/978-3-319-78381-9\_6}.
+\end{thebibliography}
+\end{document}

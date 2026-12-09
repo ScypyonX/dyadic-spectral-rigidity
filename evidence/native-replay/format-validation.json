@@ -1,0 +1,6 @@
+{
+  "incorrect_binary_streams_rejected": 7,
+  "invalid_manifests_rejected": 4,
+  "zero_center_reported_unresolved": true,
+  "canonical_subset_accepted": true
+}

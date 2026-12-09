@@ -1,0 +1,83 @@
+{
+  "platform": "macOS arm64",
+  "clang": "Apple clang version 17.0.0 (clang-1700.6.3.2)",
+  "python": "3.12.6",
+  "python_flint": "0.9.0",
+  "flint": "3.6.0",
+  "flint_distribution_sha256": "b95e2c7792f5eea4a1c8d2d42c4098434756832e57a094b295eb5dfdc9b4c36b",
+  "source_sha256": {
+    "checks/finite/build-macos-wheel.sh": "19dfaf71204cee6d282839e88dc093c459e0dc151984c02b76f04f4bf7dfdd93",
+    "checks/finite/build.py": "ac144b8fd45b024dea838ac04061490ca062f15b1f04c6b83e819e0d426a1185",
+    "checks/finite/replay.py": "f3ab2f956439411eb63aa5b7588833b09b27d4520725085a97693da78781507b",
+    "checks/finite/assemble.py": "113b878a93dcfa51429a5002b476472129601f35c11ba25ffb0fe9e4d2d849aa",
+    "checks/finite/propose.cpp": "ab05b9163061ee5cb69dcbf3f0c5ebcd74c0e633c50e992e2b3899a809911b72",
+    "checks/finite/verify-arb.c": "193b0360f4ffcefeec93aa2b951eb3bfdd258dbdc981a08033a118491783556a",
+    "checks/finite/witness-format.h": "f6bf75061569948c3181df65298009710869864793170e68a1029bb9f6b57c57",
+    "checks/finite/verify-format.py": "50eb1ff30e15e1ffbba302a12b2352cbf44a555003c46f3520ead88b7aaedc6a",
+    "certificates/proof/certify-dyadic-native.cpp": "faf84528e5e2f4f3a23585111c91eb493234cb9f4e2e0a019c5e79908d750886"
+  },
+  "two_workers_per_degree": true,
+  "full_streams": {
+    "512": {
+      "timings": {
+        "stream_seconds": 0.47181645799719263,
+        "fallback_seconds": 0.1049265839974396
+      },
+      "reference_and_replay_sha256": {
+        "certificate.json": "e3b2d2b8e6f0dfaea8d5d8ec0732846168132343ce5c9b22662c3826829451d9",
+        "shard-0.json": "14c05e0b3dad4f23bf85f62c8ba7a167d9ca43bf9becfd853d7f59237a6556e7",
+        "shard-1.json": "8b52f81e87a659009ad5bd05efbc848efeeb290417fff7aaeb55cafd03a72b7a"
+      }
+    },
+    "1024": {
+      "timings": {
+        "stream_seconds": 1.6219360830000369,
+        "fallback_seconds": 0.09843229199759662
+      },
+      "reference_and_replay_sha256": {
+        "certificate.json": "2021b39bd81e33f592d5e0ea9b5d62f203e0ab54483ce02a510bb3c7868c9bbc",
+        "shard-0.json": "2f3034b8f75708dc1929283e7a33c2aaed9ce04d96a18dd3c31d586e5ade3808",
+        "shard-1.json": "d516e6f97cb589e4b27db67b2f4f6cc8e5ce30a23066448e817d747f5fb9b171"
+      }
+    },
+    "2048": {
+      "timings": {
+        "stream_seconds": 7.451549999997951,
+        "fallback_seconds": 0.09599458400043659
+      },
+      "reference_and_replay_sha256": {
+        "certificate.json": "c383354b5968fa8b0c4870c3a135d8fea3535d676a82bfe327b8ed7df6778d5e",
+        "shard-0.json": "cd0825622a867ff563a11fdb5ed53f5a2a2ad399c3183d00d5df80a930031183",
+        "shard-1.json": "e51af9fd102bca09c6e77b52d72bff23bade7790b8c60daaac65979b0511aaa7"
+      }
+    },
+    "4096": {
+      "timings": {
+        "stream_seconds": 17.20137724999222,
+        "fallback_seconds": 0.13096537500678096
+      },
+      "reference_and_replay_sha256": {
+        "certificate.json": "aa576c6b97aa6e5eb32b58ac643abc0a493903d12cc54510d4de69ac852d4510",
+        "shard-0.json": "5cad4dbc15eb0111f4e3113e666cf141ae6da51d4936ca8a3b2d4ce76b800ec0",
+        "shard-1.json": "ad1f5c17ba912ac8b5313352d0b5669c79a71921d899b0a31757ac64407de2e8"
+      }
+    },
+    "8192": {
+      "timings": {
+        "stream_seconds": 77.38018108300457,
+        "fallback_seconds": 0.39597312500700355
+      },
+      "reference_and_replay_sha256": {
+        "certificate.json": "837ee32db0f54315d8af5555531678afdd2b2e050fc9203bce3b6d7687e77986",
+        "shard-0.json": "a4a082236cf63ee4f58d8198fdf630e1600942660d264f2d31db8ead6a494a77",
+        "shard-1.json": "b4aed8b1b405e23c0035368b439165aa5fdb2ef0510026f75ab0bd5534aea3f8"
+      }
+    }
+  },
+  "small_degree_reference_and_replay_sha256": {
+    "2-4-8": "0770108b0b061e5053cabb4c246a625c923c8770d9be8a0b0fafe2e3b63e82ab",
+    "16-32-64": "2ca881104fe096021319fe6846eea6e9d9df79a6954d11ff989cd29a30dfc8af",
+    "128": "74b25f7285a3631af70cd3b434b3fb9a5fdc3bf7bb4ca521b67318b3851609c1",
+    "256": "ef8d745381cf02955be37fbdb48c7100f263b687fb08d82d2bb80e11c57817bf"
+  }
+}

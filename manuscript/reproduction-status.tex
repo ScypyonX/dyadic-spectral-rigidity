@@ -1,0 +1,23 @@
+The accompanying reproducibility package contains the manuscript source,
+the verifiers, and a reference set of run logs. Its README lists the
+commands and dependencies. A SHA-256 manifest fixes the files in the
+package.
+
+The small-degree calculation uses integer enumeration and certificate
+checks in Python. Above degree 256, one executable proposes exact
+integer coordinates for candidate disks while a separate executable
+checks the support indices and acceptance inequalities with Arb/Acb.
+The Python finalizer checks that the counts from all disjoint parts sum
+to the full support count and certifies every remaining pair. The
+finite proof accepts no comparison from the native proposal method.
+A separate Python program checks in Arb the three sparse families
+that Section~\ref{sec:sparse} removes analytically, for core degrees
+256 through 8192.
+
+For the uniform part, the Python verifier regenerates the phase
+intervals in Arb and hands their scaled integer enclosures to a
+C++20 checker. The checker enumerates all admissible relations and
+verifies the integer inequalities. The adaptive checks use Arb
+and rational subdivision. The endpoint checker uses only rational
+arithmetic. Each step checks the full list left by the preceding step,
+and the top-level command succeeds only with no remaining relation.

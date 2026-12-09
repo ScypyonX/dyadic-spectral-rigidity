@@ -1,0 +1,66 @@
+Degree $256$ uses ball arithmetic directly for both orientations of
+all $24\,320$ surviving tetranomial supports. In degrees $512$ to
+$8192$, Table~\ref{tab:finite-disks} counts reciprocal pairs from the
+stream. Unsuccessful disk proposals are passed to separate searches
+using Arb. In these runs all such pairs were certified by new disk
+witnesses and the residue-zero row test.
+Each accepted comparison is strict. The four explicit families were
+verified separately by their spectra.
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{rrrrr}
+\toprule
+Core degree & Reciprocal pairs & First Arb test & Further Arb tests & Unresolved\\
+\midrule
+512 & $48\,896$ & $48\,850$ & 46 & 0\\
+1024 & $196\,096$ & $196\,000$ & 96 & 0\\
+2048 & $785\,408$ & $785\,219$ & 189 & 0\\
+4096 & $3\,143\,680$ & $3\,143\,302$ & 378 & 0\\
+8192 & $12\,578\,816$ & $12\,578\,060$ & 756 & 0\\
+\bottomrule
+\end{tabular}
+\caption{Regenerated point certificates for entire reduced support sets. Core degree $8192$ is also covered by the uniform argument.}\label{tab:finite-disks}
+\end{table}
+
+The families removed analytically in Section~\ref{sec:sparse} were also
+checked in the finite range. For each of the six dyadic core degrees from $256$ to $8192$,
+a separate program treats every primitive trinomial $Y^d+Y^u\pm1$ with
+odd $u$ and every complementary polynomial $Y^d+Y^u-Y^{d-u}+1$ with odd
+$u<d/2$. It certifies in Arb a root of modulus above $R>1$ and a root of
+modulus below $\rho<1$, each by the disk inequality \eqref{eq:disk}
+with radius $2^{-40}$, and then verifies $S_d(R)>4S_d(\rho)$. For
+$Y^d+Y^u+Y^v-1$ with odd $u<v$ it takes dyadic numbers $y_0\ge3^{1/d}$
+and $y_1\le3^{-1/d}$ and verifies for each support that the polynomial
+is negative at $-y_0$ and positive at $y_1$. This gives real roots
+below $-y_0$ and in $(0,y_1)$, and $S_d(y_0)>4S_d(y_1)$ is one further
+comparison. By the residue-zero block of Lemma~\ref{lem:block} each
+case is excluded together with its power substitutions.
+Table~\ref{tab:sparse-families} lists the counts and the least
+certified ratios. No case was left unresolved. In every case tested the
+constants of Section~\ref{sec:sparse} hold, namely $2$ and $25/12$ for
+trinomials and $12/5$ for complementary supports. At each tested degree,
+the smallest recorded certified lower bound for $|\alpha|^d$ of a
+trinomial outer witness comes from $Y^d+Y+1$. Its numerical size is
+approximately $2+0.69/d$. This is an independent check of the analytic
+exclusions of Section~\ref{sec:sparse}, which apply in all larger core
+degrees as well.
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{rrrrrrr}
+\toprule
+ & \multicolumn{2}{c}{Trinomials} & \multicolumn{2}{c}{Complementary} & \multicolumn{2}{c}{Constant term $-1$}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Core degree & Cases & Least ratio & Cases & Least ratio & Cases & Ratio\\
+\midrule
+256 & 256 & 6.584 & 64 & 33.50 & $8\,128$ & 8.923\\
+512 & 512 & 6.609 & 128 & 33.73 & $32\,640$ & 8.961\\
+1024 & $1\,024$ & 6.622 & 256 & 33.85 & $130\,816$ & 8.980\\
+2048 & $2\,048$ & 6.628 & 512 & 33.91 & $523\,776$ & 8.990\\
+4096 & $4\,096$ & 6.632 & $1\,024$ & 33.94 & $2\,096\,128$ & 8.995\\
+8192 & $8\,192$ & 6.633 & $2\,048$ & 33.95 & $8\,386\,560$ & 8.997\\
+\bottomrule
+\end{tabular}
+\caption{Arb check of the families removed in Section~\ref{sec:sparse}. Ratios are lower bounds for $S_d(R)/S_d(\rho)$, rounded down; the threshold is four.}\label{tab:sparse-families}
+\end{table}

@@ -1,0 +1,12 @@
+124 proved rectangles, maximum subdivision depth 10.
+n >= 16384: shortest nonzero relation has length < 67.
+n >= 32768: shortest nonzero relation has length < 65.
+mesh=128 minimum_degree=8192
+positive relations=470044 outer=470026 both=470008 remaining=36
+opposite relations=234510 outer=234502 both=234495 remaining=15
+refine-16.log: 26 pairs checked, 11 remain
+refine-128.log: 11 pairs checked, 2 remain
+Both orientations of the two end segments are certified for d >= 8192.
+Squared row-ratio lower bound: 4001753/1000000 > 4.
+refine-trimmed.log: 2 pairs checked, 0 remain
+Every primitive tetranomial is excluded for all dyadic d >= 8192.

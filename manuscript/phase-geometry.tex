@@ -1,0 +1,156 @@
+\section{Phase geometry for primitive tetranomials}\label{sec:large}
+
+Consider one of the normalized polynomials \eqref{eq:plus}--\eqref{eq:minus}, of dyadic core degree $d$. Set
+\[
+ a=u/d,\qquad b=v/d,\qquad
+ \Delta=\{(a,b):0\le a\le b\le1\},\qquad d_*=2^{13}.
+\]
+Write $\sigma=+1$ for $h_+$ and $\sigma=-1$ for $h_-$. We first give a root criterion for one orientation of $h$. Later we apply it to both $h$ and the reciprocal, which amounts to replacing $(a,b)$ by $(1-b,1-a)$. In the mixed-sign case the change $Y\mapsto-Y$ restores the normalization after inversion and preserves all root radii. All row estimates below use the block of Lemma~\ref{lem:block} corresponding to residue zero, so they apply to every power substitution.
+
+The section has five parts. Subsection~\ref{subsec:local-phase} proves the root criterion. Subsection~\ref{subsec:short-relations} shows that a support with no short exponent relation is excluded. Subsection~\ref{subsec:coarse-grid} reduces a support on a short relation to a one-dimensional test and gives the integer form used on a fixed grid. Subsection~\ref{subsec:adaptive-coverage} treats the $51$ lines that the grid leaves, and Subsection~\ref{subsec:central-endpoints} the ends of the two lines that remain after that. Subsection~\ref{subsec:method} describes the idea without the constants.
+
+\subsection{From a phase approximation to a root}\label{subsec:local-phase}
+
+Fix a radius parameter $R>1$ and a triangle length $L$ with $R-1<L<R+1$. Define $\theta\in(0,\pi)$ and $\phi\in(0,\pi)$ by
+\[
+ \cos\theta=\frac{L^2-1-R^2}{2R},\quad E=R e^{-i\theta},\quad
+ W=-1-E=L e^{i\phi},\quad \cos\phi=\frac{R^2-L^2-1}{2L}.
+\]
+Put $M_1=R^a$, $M_2=R^b$. Under $M_2-M_1\le L\le M_1+M_2$, choose $s\in\{-1,1\}$ and set
+\[
+ T=\frac{L^2+M_1^2-M_2^2}{2L},\qquad P=\sqrt{M_1^2-T^2},\qquad
+ C_1=e^{i\phi}(T+i sP),\quad C_2=W-C_1.
+\]
+Thus $|C_j|=M_j$ for $j=1,2$ and $E+C_1+C_2+1=0$. Continuous representatives of the phases, in radians, are
+\[
+ \psi_1=\phi+s\arccos(T/M_1),\qquad
+ \psi_2=\phi-s\arccos((L-T)/M_2).
+\]
+They are valid modulo $2\pi$, including the two possible degenerate triangles. The ideal point in turns is
+\begin{equation}\label{eq:ideal-phase}
+ \xi=\left(\frac{\psi_1+a\theta}{2\pi},\;
+ \frac{\psi_2+b\theta}{2\pi}-\frac{1-\sigma}{4}\right).
+\end{equation}
+The available phases are the $d$ points $(ja,jb)\bmod\Z^2$ for $0\le j<d$. We work with their lift $\Lambda=\Z^2+\Z(a,b)$ in $\mathbb R^2$. The term $-(1-\sigma)/4$ in \eqref{eq:ideal-phase} accounts for the phase of the coefficient $\sigma$.
+
+\begin{lemma}[Local phase criterion]\label{lem:local-phase}
+Let $0<r<2\pi$, write $F(w)=1+E e^w+C_1e^{aw}+C_2e^{bw}$, and define
+\begin{align*}
+ K&=|F'(0)|(2r+1-e^r),\\
+ J&=\bigl(M_1a(1-a)+M_2b(1-b)\bigr)((r-1)e^r+1),\\
+ H&=2\pi\bigl(e^{2a(\log R+r)}+e^{2b(\log R+r)}\bigr)^{1/2}.
+\end{align*}
+If a point of $\Lambda$ is at distance at most $\delta$ from $\xi$ in turns and $K>J+\delta H$, then $h_\sigma$ has a root $z$ with $|z|^d>R e^{-r}$.
+\end{lemma}
+\begin{proof}
+The ideal balance gives $F(0)=0$ and
+\[
+ F'(0)=-1-(1-b)W-(b-a)C_1.
+\]
+In coordinates rotated by $-\phi$, its squared modulus is
+\[
+ [\cos\phi+(1-b)L+(b-a)T]^2+[\sin\phi-s(b-a)P]^2.
+\]
+Write $F(w)$ as $F'(0)(e^w-1)$ plus the terms
+$C_1(e^{aw}-1-a(e^w-1))$ and $C_2(e^{bw}-1-b(e^w-1))$. For $0\le t\le1$ and $j\ge2$, the geometric sum gives $0\le t-t^j\le(j-1)t(1-t)$. The corresponding exponential series sum to $(r-1)e^r+1$ at $|w|=r$, which proves the bound $J$. The inequality $|e^w-1|\ge |w|-\sum_{j\ge2}r^j/j!=2r+1-e^r$ gives $K$.
+
+Take a representative of the nearby point to be $(ja,jb)$ modulo integers, and write its difference from $\xi$ as $(\epsilon_1,\epsilon_2)$ with length at most $\delta$. Replace $C_j$ by $C_j e^{2\pi i\epsilon_j}$ in $F$. For $|w|=r$, the modulus of the change is at most
+\[
+ 2\pi\bigl(|\epsilon_1|e^{a(\log R+r)}+|\epsilon_2|e^{b(\log R+r)}\bigr)
+ \le\delta H.
+\]
+Rouch\'e's theorem compares the resulting function to $F'(0)(e^w-1)$, which has only its simple zero at zero in $|w|<r$. By \eqref{eq:ideal-phase} the resulting function is exactly $h_\sigma(z)$ under
+$z=\exp((\log R-i\theta+2\pi i j+w)/d)$.
+At its zero, $d\log|z|=\log R+\operatorname{Re}w>\log R-r$.
+\end{proof}
+
+\subsection{Restriction to short exponent relations}\label{subsec:short-relations}
+
+\begin{lemma}[Covering radius of the phase lattice]\label{lem:cover-radius}
+The covering radius of $\Lambda$ is the maximum distance of a point in the plane to that lattice. Its dual is the integral lattice
+\[
+ \Lambda^*=\{(p,q)\in\Z^2:pu+qv\equiv0\pmod d\},
+\]
+of determinant $d$. If $\lambda$ is the length of its shortest nonzero vector, the radius of $\Lambda$, measured in radians rather than turns, is at most
+\begin{equation}\label{eq:cover}
+ \min\left(\frac{\sqrt2\pi}{\lambda},\;\pi\sqrt{\lambda^{-2}+\lambda^2/d^2}\right).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The map $(p,q)\mapsto pu+qv\bmod d$ is onto by $\gcd(d,u,v)=1$. This gives the determinant and the dual description. Rotate the first shortest vector to $(\lambda,0)$ and complete it to a basis. It is primitive in $\Lambda^*$ since any proper multiple would be longer than its divisor there. Subtract a multiple of the first vector from the second, and choose signs and axes so that the second is $(c,h)$, $0\le c\le\lambda/2$, $h>0$. Shortestness gives $h^2\ge\lambda^2-c^2$, and the determinant gives $\lambda h=d$. The dual basis in $\Lambda$ is $(1/\lambda,-c/(\lambda h)),(0,1/h)$.
+
+Cut each fundamental parallelogram of this basis along the diagonal joining the zero vertex to the sum of the basis vectors. Each of the two triangles has circumradius
+\[
+ \frac{1}{2\lambda}\sqrt{(1+c^2/h^2)(1+(\lambda-c)^2/h^2)}
+ \le \frac{1}{\sqrt2\lambda}.
+\]
+For any triangle with circumcenter $o$, radius $R_c$ and point $x$ inside, a barycentric average of $|x-v|^2$ over its vertices $v$ equals $R_c^2-|x-o|^2$. One vertex is therefore within $R_c$. The displayed inequality follows by replacing $h^2$ by its lower bound and using $(1-t)(1+t)^2\ge1$ for $t=c/\lambda\in[0,1/2]$. Alternatively, project to the nearest line $x_1=j/\lambda$, then to a lattice point on that line. The corrections are perpendicular and at most $1/(2\lambda)$ and $1/(2h)=\lambda/(2d)$. Multiplication by $2\pi$ gives \eqref{eq:cover}.
+\end{proof}
+
+\begin{lemma}[Short relation]\label{lem:short-relation}
+If $d\ge32768$ and $\cond(V_{h_\sigma(X^m)})\le2$, there is a shortest vector $k=(p,q)$ of $\Lambda^*$ with
+\begin{equation}\label{eq:line}
+ p a+q b=\ell\in\Z,\qquad 0<p^2+q^2<65^2.
+\end{equation}
+For $d\ge16384$ the same conclusion holds with $67$ in place of $65$. For $d\ge128$, one may use $96$ in place of $65$.
+\end{lemma}
+\begin{proof}
+Fix $(R,L,r)=(29/10,2,73/200)$ in Lemma~\ref{lem:local-phase}. On $\Delta$ we have $M_1+M_2\ge2$ and $M_2-M_1\le R-1<2$. Choose $s=-1$ so that the transverse derivative component has modulus $\sin\phi+(b-a)P$. The numerical assertion needed here is
+\[
+ K>J+\frac{61}{1250}\frac{H}{2\pi}\quad\text{on }\Delta,
+ \qquad(\log R-r)(1-1/128)>\log 2.
+\]
+The first assertion has a ball-arithmetic certificate on 124 terminal rectangles. Start with $[0,1]^2$ and bisect both coordinates of an undecided rectangle. Drop rectangles disjoint from $\Delta$. On every other rectangle evaluate the squared derivative from Lemma~\ref{lem:local-phase}, bounding $b-a$ below by zero and $P$ below by $\sqrt{\max(0,\operatorname{lower}(M_1^2-T^2))}$. These clips are valid on the part intersecting $\Delta$. Use the distance to zero in the real component interval to lower-bound its square. Bound $J$ and $H$ from above and accept a rectangle only when the strict comparison holds on its entire intersection with $\Delta$. Exact dyadic bisections give coverage, including the boundary. The short-relation verifier recomputes these bounds with Arb.
+
+If $\lambda\ge96$, the first bound of \eqref{eq:cover} is below $61/1250$. If $65\le\lambda\le96$ and $d\ge32768$, the second bound is below $61/1250$. Square the bound, use $\pi<22/7$, and check the endpoints of the interval for $\lambda^2$ by convexity. For $d\ge16384$ the same calculation works on $67\le\lambda\le96$. The estimate applies separately to the reciprocal since reflection and permutation of the exponents preserve the shortest dual length. In either case we obtain a root of $h_\sigma$ with radius greater than $B_0=(R e^{-r})^{1/d}$ and a root with radius below $1/B_0$ from the reciprocal. The identity
+\[
+ \frac{\sum_{j=0}^{d-1}B_0^{2j}}{\sum_{j=0}^{d-1}B_0^{-2j}}=B_0^{2(d-1)}>4
+\]
+contradicts Lemma~\ref{lem:block}. Thus only the stated short vectors can occur.
+\end{proof}
+
+\subsection{One relation and the closed grid}\label{subsec:coarse-grid}
+
+\begin{lemma}[Distance to attainable phases on a relation]\label{lem:relation-distance}
+Let $k$ be a vector as in Lemma~\ref{lem:short-relation}, let $g=\gcd(p,q)>0$, and put $\nu=p^2+q^2$. Then $g$ is a power of two, $\gcd(g,\ell)=1$, and $g\mid d$. Both $p/g$ and $q/g$ are odd exactly in the case $h_-$. For any $\xi\in\mathbb R^2$,
+\begin{equation}\label{eq:line-distance}
+ \operatorname{dist}(\xi,\Lambda)\le
+ \sqrt{\frac{\operatorname{dist}(k\cdot\xi,\Z)^2}{\nu}+\frac{\nu}{4d^2}}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+A common prime divisor of $p,q,\ell$ would give a shorter vector in $\Lambda^*$ by division. An odd prime dividing $g$ divides $\ell$ since $p u+q v=\ell d$ and $d$ is a power of two. Hence $g$ is a power of two. Since $g<96\le d$ for the degrees considered, $g\mid d$ and $d/g$ is even. Reducing $(p/g)u+(q/g)v=\ell(d/g)$ modulo two gives the parity claim. Indeed, if $u,v$ are both odd, the primitive pair $(p/g,q/g)$ must consist of two odd integers. If exactly one exponent is odd, its coefficient is even and the other coefficient is odd.
+
+On the torus the set $k\cdot x\in\Z$ has $g$ components, indexed by the value of $k\cdot x$ modulo $g$ on a lift. Each has circumference $\sqrt\nu/g$ since its primitive integral direction is $(-q/g,p/g)$. The point $j(a,b)$ lies on component $j\ell\bmod g$. Each component therefore contains $d/g$ distinct phase points. On any component these points are a translate of a cyclic subgroup, so consecutive points have spacing $\sqrt\nu/d$ along the lifted line. Orthogonal projection to a nearest line $k\cdot x=j$ with integer $j$ moves a distance $\operatorname{dist}(k\cdot\xi,\Z)/\sqrt\nu$. The subsequent correction along the line is at most $\sqrt\nu/(2d)$. The sum of the squares proves \eqref{eq:line-distance}.
+\end{proof}
+
+For the target \eqref{eq:ideal-phase}, the scalar to enclose on the line \eqref{eq:line} is
+\begin{equation}\label{eq:phase}
+ k\cdot\xi=\frac{p\psi_1+q\psi_2+\ell\theta}{2\pi}-\frac{1-\sigma}{4}q.
+\end{equation}
+Let $Q=2^{24}$. A record gives lower and upper integer numerators for $\psi_1/(2\pi)$, $\psi_2/(2\pi)$ and $\theta/(2\pi)$ on a cell of $\Delta$. It also supplies an integer lower numerator $e_Q$ for $(K-J)/H$. From \eqref{eq:phase}, signed integer interval arithmetic gives the interval $[l_Q,h_Q]/Q$. Choose the integer $j$ nearest its midpoint, with ties rounded upwards, and set
+\[
+ m_Q=\max(jQ-l_Q,h_Q-jQ).
+\]
+Then $m_Q/Q$ bounds the distance to $\Z$ throughout that cell.
+
+\begin{lemma}[Integer test for a cell]\label{lem:grid-cell}
+For a record with $e_Q>0$, if
+\begin{equation}\label{eq:phase-criterion}
+ 4d_*^2(\nu e_Q^2-m_Q^2)>\nu^2Q^2,
+\end{equation}
+and $(\log R-r)(1-1/d_*)>\log 2$, the cell supplies an outer root barrier for the orientation tested, for every $d\ge d_*$. When every intersected cell passes in both orientations, the entire relation is excluded.
+\end{lemma}
+\begin{proof}
+Divide \eqref{eq:phase-criterion} by $4d_*^2\nu Q^2$ and use \eqref{eq:line-distance}. The phase distance is strictly below $e_Q/Q$, so the strict inequality of Lemma~\ref{lem:local-phase} holds. The outer barrier $R e^{-r}>2^{d_*/(d_*-1)}$ in the $d$th power of the radius gives the row comparison used in Lemma~\ref{lem:short-relation} when it also holds for the reciprocal. A reciprocal point has coordinates $(1-b,1-a)$ and relation $(q,p,p+q-\ell)$, up to simultaneous change of all signs. Thus every point on a relation certified in both orientations is excluded.
+\end{proof}
+
+\paragraph{The grid computation.} The first computation uses the closed squares $[i/128,(i+1)/128]\times[j/128,(j+1)/128]$ for $0\le i\le j<128$, intersected with $\Delta$. For $i=j$ the intersection is a triangle. A cell intersects the line precisely when the minimum and maximum of $pa+qb$ at its vertices enclose $\ell$. Consequently boundary and corner intersections occur in the test. The tests use exact integers after multiplication by 128.
+
+The records use $R\in\{17/8,9/4,12/5,13/5,14/5,29/10\}$. For each $R$ set
+\[
+ c=\left\lfloor 4096\left(\log R-\frac{d_*\log2}{d_*-1}\right)\right\rfloor-1.
+\]
+The radii tested are $\lfloor c/2\rfloor/4096$, $\lfloor3c/4\rfloor/4096$ and $c/4096$. The program may compute $c$ from a lower enclosure and tests the outer barrier strictly at each radius. It probes integers of the form $\lceil256(R-1)\rceil+8+16j$ with $j\ge0$. Keep numerators smaller than $\lfloor256(R+1)\rfloor$ and divide by 256 to obtain $L\in(R-1,R+1)$. Certified endpoint rounding is used in this search. Interval evaluation checks the strict triangle inequalities and $P^2>0$ on the cell. For each reflection the program takes the best positive lower bound over the three radii, rounds it down after scaling by $Q$, and rounds the phase interval endpoints outward. Each valid record certifies one radius and reflection throughout the cell.
+
+To enumerate the lines, choose the sign so that $p>0$ or $p=0<q$. At $d_*=2^{13}$ enumerate $0<p^2+q^2<96^2$ with $g$ a power of two. Use each integer $\ell$ strictly between $\min(0,q,p+q)$ and $\max(0,q,p+q)$ satisfying $\gcd(g,\ell)=1$. These extrema are the values at the three vertices of $\Delta$ and are strict for a point in its interior. This enumerates 470\,044 plus-sign and 234\,510 mixed-sign oriented relations, a total of 704\,554. The list may include relations that cannot be shortest for a specific support. The exact integer comparison certifies 470\,008 and 234\,495 relations respectively in both orientations. The 51 remaining oriented relations make 26 pairs under reciprocity, counting a fixed relation once. The adaptive tests below use the exact list produced by this enumeration.
