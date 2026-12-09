@@ -58,3 +58,7 @@ Use fresh output directories for confirmation runs. The finite builder lists fur
 The stream verifier covers the two tetranomial families that remain after Section 3 of the manuscript. `verify-sparse-families.py` cross-checks the three families removed analytically in the six dyadic core degrees from 256 through 8192. It certifies an outer and an inner root for every primitive trinomial, negative-constant tetranomial and mixed-sign tetranomial with complementary exponents. It compares the residue-zero row norms and tests the constants from Section 3. The analytic proof applies throughout the finite and infinite ranges. The script exits with failure if any exclusion or additional constant check fails. The reference outputs round each reported lower bound down on conversion from Arb. Runtime and the last digits of the bounds can vary. [Sparse-family outputs](evidence/finite/sparse-families/)
 
 For prior work and the exact scope of the literature check, see `priority-and-citations.md`. The article uses the spectral condition number throughout.
+
+## License
+
+The programs and their reference outputs in `checks/`, `certificates/` and `evidence/` are under the MIT License in `LICENSE`. The manuscript and the documentation are under the Creative Commons Attribution 4.0 International License, as stated in `LICENSE-TEXT.md`.
