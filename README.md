@@ -2,6 +2,10 @@
 
 This package accompanies the manuscript of the same title by Wojciech Michałowski. The finite proof is exhaustive through core degree 4096. The uniform phase certificate begins at degree 8192, where the package also includes the results of a complete point-by-point check in Arb. The acceptance predicates use exact arithmetic or real and complex ball enclosures. The native search for proposed disk centers can use ordinary floating-point arithmetic.
 
+## Archived copy
+
+The manuscript and release v1.2 of this package are archived at Zenodo under DOI [10.5281/zenodo.25039132](https://doi.org/10.5281/zenodo.25039132). The DOI [10.5281/zenodo.25039131](https://doi.org/10.5281/zenodo.25039131) resolves to the latest archived version. Release v1.3 adds this section and otherwise changes only the checksum of this file. The manuscript cites release v1.2.
+
 ## Package contents
 
 | Path | Contents |
